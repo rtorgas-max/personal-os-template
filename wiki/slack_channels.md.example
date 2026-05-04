@@ -1,0 +1,44 @@
+# Slack Channel Map — example template
+
+> Скопируй в `wiki/slack_channels.md` и заполни своими каналами.
+> Используется `slack-pulse` routine — читает только каналы из секции «Мониторить постоянно».
+
+## Мониторить постоянно (каждый прогон) — 8-12 каналов
+
+> Самое важное. Routine читает каждое утро.
+
+### ##critical
+- **Frequency:** `always` · **Relevance:** `high`
+- **Why:** production incidents, влияют на клиентов
+- **Watch for:** outages, escalations, decisions needed
+
+### ##product_team
+- **Frequency:** `always` · **Relevance:** `high`
+- **Why:** главный канал команды
+- **Watch for:** roadmap, blockers, cross-team coordination
+
+[добавь 8-10 еще]
+
+## Мониторить ежедневно — 15-25 каналов
+
+> Routine **не читает** автоматом — для справки. Если хочешь включить какой-то — перенеси в «постоянно».
+
+### ##release
+- ...
+
+[список ниже]
+
+## Мониторить раз в неделю — все остальные
+
+> Out of scope для routine. Ходишь руками если есть время.
+
+---
+
+**Slug-правило:** канал `#critical` → имя `critical` (без `#`).
+
+**Эвристика выбора 10 «always» каналов:**
+- Где production incidents → читать обязательно
+- Где @mention'ят тебя → автоматом сигнал
+- Где идут decisions PM-ов / leads → upstream-видимость
+- Где обсуждают roadmap / strategy
+- НЕ включай: announcements, social, watercooler, marketing-ops

@@ -1,0 +1,13 @@
+# Local state — should not be committed by routines
+.env
+.env.local
+
+# OS / editor cruft
+.DS_Store
+.idea/
+.vscode/
+*.swp
+
+# Local-only Claude Code config
+.claude/settings.local.json
+.mcp.json

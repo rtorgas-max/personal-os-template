@@ -1,0 +1,29 @@
+# config/reports.yaml — Confluence cluster allowlist для confluence-ingest routine.
+# Скопируй этот файл в `config/reports.yaml` и замени на свои кластеры.
+#
+# Каждая запись = одна Confluence-папка где лежат отчёты команды.
+# Routine для каждого кластера найдёт latest report-страницу в `confluence_folder_id`,
+# извлечёт «функции / сигналы / риски / эскалации» → пишет в `wiki/reports/<slug>.md`
+# и `wiki/risks/<YYYY-MM>.md`.
+#
+# Где взять confluence_folder_id и confluence_space_id:
+#   1. Открой Confluence-папку с отчётами команды
+#   2. URL вида: https://<your-org>.atlassian.net/wiki/spaces/<SPACE>/folder/<FOLDER_ID>
+#   3. confluence_folder_id = number из URL после /folder/
+#   4. confluence_space_id — из URL после /spaces/ (через API: GET /wiki/api/v2/spaces?keys=<SPACE>)
+#
+# Скоуп — 10-20 кластеров максимум. Больше = шум доминирует над сигналом.
+
+- sub_department: <Cluster Name>          # display name, попадёт в заголовок wiki/reports/<slug>.md
+  department: R&D                          # верхнеуровневый дивизион (R&D / Revenue / Operations / etc.)
+  owner_name: <Owner Full Name>           # кто пишет отчёты
+  owner_email: <owner@your-org.com>
+  reviewer_name: <Reviewer Name>           # string или list если несколько ревьюеров
+  reviewer_email: <reviewer@your-org.com>
+  template_type: Cluster                   # Cluster / Senior / Regular / Product — для собственного знания, routine не использует
+  deadline_days: 6                         # Через сколько дней после периода ожидается отчёт
+  confluence_folder_id: 1234567890         # из URL папки в Confluence
+  confluence_space_id: 1298661388          # из URL space-а
+  owner_account_id: "<atlassian-account-id>"  # опционально, для cross-ref с Jira
+
+# Добавляй по записи на каждый кластер. Формат — YAML list.
